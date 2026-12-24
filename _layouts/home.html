@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<main id="main" class="home-shell" tabindex="-1">
+  <header class="home-hero">
+    <p class="kicker">Public field guides</p>
+    <h1>How-To</h1>
+    <p class="lede">{{ site.description | default: page.description | escape }}</p>
+  </header>
+  <section class="post-index" aria-labelledby="guides-heading">
+    <div class="post-index__head">
+      <h2 id="guides-heading">Guides</h2>
+      <span class="post-count">
+        {% if site.posts.size == 1 %}1 guide{% else %}{{ site.posts.size }} guides{% endif %}
+      </span>
+    </div>
+    {% if site.posts.size > 0 %}
+      <div class="post-list">
+        {% for post in site.posts %}
+          <article class="post-item">
+            <div class="post-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+              {% if post.kicker %}<span>{{ post.kicker | escape }}</span>{% endif %}
+            </div>
+            <div class="post-body">
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | strip | truncatewords: 30 | escape }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No guides published yet.</p>
+    {% endif %}
+  </section>
+</main>

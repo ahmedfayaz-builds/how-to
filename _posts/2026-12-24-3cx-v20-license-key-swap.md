@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title: "3CX v20 Commercial License Key Swap (No Reinstall)"
 description: "Replace an expired or existing 3CX v20 On-Premise commercial license key without reinstalling. Keep the same FQDN, Debian OS, and PBX configuration."
 kicker: "3CX v20 / On-Premise"

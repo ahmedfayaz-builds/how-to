@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<main id="main" class="doc-shell" tabindex="-1">
+  <header class="doc-hero">
+    <div class="post-topline">
+      <a class="back-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All guides</a>
+      {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}
+    </div>
+    {% if page.kicker %}<p class="kicker">{{ page.kicker | escape }}</p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <article class="doc">
+    {{ content }}
+  </article>
+</main>
