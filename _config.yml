@@ -1,0 +1,6 @@
+title: How-To
+description: Practical engineering guides.
+repository: ahmedfayaz-builds/how-to
+markdown: kramdown
+exclude:
+  - README.md

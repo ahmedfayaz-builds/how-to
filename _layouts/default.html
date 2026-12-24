@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230d6b5c'/%3E%3Cpath%20d='M20,18V46M44,18V46M20,32H44'%20fill='none'%20stroke='%23faf8f4'%20stroke-width='6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --ink: #1c1b18;
+      --ink-2: #3a3833;
+      --muted: #6f6a61;
+      --line: #dfdad0;
+      --line-strong: #c9c3b8;
+      --accent: #0d6b5c;
+      --accent-hover: #084f44;
+      --code-bg: #efede6;
+      --warn: #9a5a12;
+      --warn-bg: #fbf2e4;
+      --selection: #d5e9e3;
+      --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131513;
+        --ink: #f1eee7;
+        --ink-2: #d4d0c6;
+        --muted: #9a968d;
+        --line: #2b2f2b;
+        --line-strong: #3b413b;
+        --accent: #7dd2bf;
+        --accent-hover: #a6e4d6;
+        --code-bg: #1b201d;
+        --warn: #e3a65c;
+        --warn-bg: #251d13;
+        --selection: #21443c;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 17px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--selection);
+      color: var(--ink);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 10;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      border-radius: 6px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      width: min(100% - 40px, 1080px);
+      height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .site-nav a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .doc-shell {
+      width: min(100% - 40px, 880px);
+      margin: 0 auto;
+      padding: 64px 0 72px;
+    }
+
+    .doc-hero {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .doc-hero h1 {
+      margin: 0;
+      max-width: 22ch;
+      font-size: clamp(2.1rem, 5vw, 3.15rem);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .lede {
+      margin: 20px 0 0;
+      max-width: 62ch;
+      font-size: 1.12rem;
+      line-height: 1.62;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .doc h2 {
+      margin: 52px 0 18px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: 1.5rem;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      scroll-margin-top: 24px;
+    }
+
+    .doc h2#table-of-contents {
+      margin-top: 40px;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .doc h3 {
+      margin: 36px 0 12px;
+      font-size: 1.14rem;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      scroll-margin-top: 24px;
+    }
+
+    .doc p {
+      margin: 0 0 18px;
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+    }
+
+    .doc strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .doc ul,
+    .doc ol {
+      margin: 0 0 20px;
+      padding-left: 1.4em;
+      color: var(--ink-2);
+    }
+
+    .doc li {
+      margin: 8px 0;
+      padding-left: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .doc li > ul,
+    .doc li > ol {
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .doc li::marker {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.86em;
+    }
+
+    .doc a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .doc a:hover {
+      color: var(--accent-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    #table-of-contents + ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 32px;
+      margin: 18px 0 8px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      list-style: none;
+    }
+
+    #table-of-contents + ul li {
+      margin: 0;
+      padding: 0;
+    }
+
+    #table-of-contents + ul a {
+      display: inline-block;
+      padding: 6px 0;
+      color: var(--ink-2);
+      font-size: 0.93rem;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+
+    #table-of-contents + ul a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doc blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      border-left: 3px solid var(--warn);
+      border-radius: 0 12px 12px 0;
+      background: var(--warn-bg);
+    }
+
+    .doc blockquote p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.96rem;
+      line-height: 1.66;
+    }
+
+    .doc blockquote > :last-child {
+      margin-bottom: 0;
+    }
+
+    .doc code {
+      padding: 0.1em 0.34em;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.84em;
+      overflow-wrap: anywhere;
+    }
+
+    .doc pre {
+      margin: 20px 0;
+      padding: 16px 18px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .doc .highlighter-rouge {
+      margin: 20px 0;
+    }
+
+    .doc .highlighter-rouge .highlight {
+      background: transparent;
+    }
+
+    .doc .highlighter-rouge pre {
+      margin: 0;
+    }
+
+    .doc pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      font-size: inherit;
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+
+    .doc .highlight .c,
+    .doc .highlight .c1,
+    .doc .highlight .cm {
+      color: var(--muted);
+    }
+
+    .doc .highlight .s,
+    .doc .highlight .s1,
+    .doc .highlight .s2,
+    .doc .highlight .sb,
+    .doc .highlight .sd {
+      color: var(--accent);
+    }
+
+    .doc .highlight .nb,
+    .doc .highlight .nf,
+    .doc .highlight .nv {
+      color: var(--ink);
+    }
+
+    .doc table {
+      width: 100%;
+      margin: 22px 0 12px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .doc th,
+    .doc td {
+      padding: 12px 16px 12px 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    .doc th {
+      padding-top: 0;
+      border-bottom-color: var(--line-strong);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .doc th:nth-child(1) {
+      width: 28%;
+    }
+
+    .doc th:nth-child(2) {
+      width: 27%;
+    }
+
+    .doc td {
+      color: var(--ink-2);
+    }
+
+    .doc td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .doc tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .site-footer {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer__inner {
+      width: min(100% - 40px, 880px);
+      margin: 0 auto;
+      padding: 24px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      html {
+        font-size: 16px;
+      }
+
+      .site-header__inner {
+        width: min(100% - 32px, 1080px);
+        height: 56px;
+      }
+
+      .doc-shell {
+        width: min(100% - 32px, 880px);
+        padding: 44px 0 56px;
+      }
+
+      .doc-hero {
+        padding-bottom: 28px;
+      }
+
+      .doc-hero h1 {
+        letter-spacing: -0.03em;
+      }
+
+      .lede {
+        margin-top: 16px;
+        font-size: 1.02rem;
+      }
+
+      .doc h2 {
+        margin-top: 40px;
+        padding-top: 24px;
+        font-size: 1.32rem;
+      }
+
+      .doc h3 {
+        margin-top: 30px;
+      }
+
+      #table-of-contents + ul {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 10px 0;
+      }
+
+      .doc blockquote {
+        margin: 20px 0;
+        padding: 14px 16px;
+      }
+
+      .doc pre {
+        padding: 14px 16px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+      }
+
+      .doc table {
+        font-size: 0.82rem;
+      }
+
+      .doc th,
+      .doc td {
+        padding: 10px 12px 10px 0;
+      }
+
+      .doc th {
+        white-space: normal;
+      }
+
+      .site-footer__inner {
+        width: min(100% - 32px, 880px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <span class="brand">{{ site.title | default: "How-To" | escape }}</span>
+      <nav class="site-nav" aria-label="Site">
+        <a href="https://github.com/{{ site.repository }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="doc-shell" tabindex="-1">
+    <header class="doc-hero">
+      {% if page.kicker %}<p class="kicker">{{ page.kicker | escape }}</p>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+    </header>
+    <article class="doc">
+      {{ content }}
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>{{ site.title | default: "How-To" | escape }} · Public field guides</span>
+      <a href="https://github.com/{{ site.repository }}/edit/main/index.md">Edit this page on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
